@@ -1,0 +1,130 @@
+.panel {
+  display: flex;
+  gap: 0.6em;
+  align-items: baseline;
+  overflow: hidden;
+  scroll-margin-top: 34svh;
+  padding: 0.8em 0 0.8em clamp(1rem, 3.5vw, 2.5rem);
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: linear-gradient(110deg, #14243a, #0e1c31 65%, #102442);
+  font-size: clamp(1rem, 5.2vw, 2rem);
+  line-height: 1.36;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.panel p {
+  flex: none;
+}
+
+.window {
+  color: var(--color-accent);
+}
+
+.ribbon {
+  position: relative;
+  flex: 1;
+  align-self: stretch;
+  pointer-events: none;
+  mask: url("/images/ribbon.svg") 7% center / max(100%, 8em) 100% no-repeat;
+  background: linear-gradient(
+    110deg,
+    #598ae4,
+    #88e5ff,
+    #c9adff,
+    #76adfb,
+    #62d6ef,
+    #e6e1ff,
+    #b496ff,
+    #7aa9fc
+  );
+  background-size: 220% 100%;
+  background-position: 60% 50%;
+}
+
+@media (max-width: 47.99rem) {
+  .panel {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 0.4em;
+    font-size: clamp(1rem, 5vw, 1.75rem);
+  }
+
+  .panel p {
+    grid-column: 1;
+    padding-top: 0.8rem;
+  }
+
+  .ribbon {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}
+
+/* Keep all phrases readable without scripting and in reduced-motion mode. */
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .track::after {
+    content: "";
+    display: block;
+    height: calc(var(--intervals) * clamp(8rem, 18svh, 11rem));
+  }
+
+  .stage {
+    position: sticky;
+    top: min(
+      var(--header-height),
+      calc(50svh + var(--header-height) / 2 - var(--panel-center, 100svh))
+    );
+  }
+
+  .panel {
+    align-items: center;
+    padding-block: 0;
+  }
+
+  .window {
+    height: 3.4lh;
+    padding-top: 1.2lh;
+    mask-image: linear-gradient(transparent, black 32% 68%, transparent);
+  }
+
+  .window ul {
+    transform: translateY(calc(var(--current) * -1lh));
+    transition: transform 360ms var(--ease-out);
+  }
+
+  .window li {
+    color: var(--color-muted);
+    opacity: 0.48;
+    transition:
+      color 280ms ease,
+      opacity 280ms ease;
+  }
+
+  .window .active {
+    color: var(--color-accent);
+    opacity: 1;
+  }
+
+  .ribbon {
+    background-position: calc((1 - var(--progress, 0)) * 100%) 50%;
+  }
+
+  .ribbon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 24%,
+      #8cf8ff 36%,
+      #fef1ac 44%,
+      white 49% 52%,
+      #ffd2f2 57%,
+      #9aaaff 66%,
+      transparent 76%
+    );
+    transform: translateX(calc(-85% + var(--progress, 0) * 170%));
+  }
+}

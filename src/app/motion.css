@@ -1,0 +1,341 @@
+@import "./icons.css";
+@import "./viewer.css";
+
+:root {
+  --ease-out: cubic-bezier(0.2, 0.75, 0.22, 1);
+  --spring: cubic-bezier(0.2, 1.45, 0.4, 1);
+}
+
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms var(--ease-out);
+}
+.nav-link:is(:hover, :focus-visible, [aria-current])::after {
+  transform: scaleX(1);
+}
+.menu-toggle {
+  --menu-ease: cubic-bezier(0.19, 1, 0.22, 1);
+  transition: color 250ms;
+}
+.menu-toggle span {
+  position: relative;
+  width: 30px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  transition: transform 900ms var(--menu-ease);
+}
+.menu-toggle span::before,
+.menu-toggle span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transition: transform 900ms var(--menu-ease) var(--line-delay, 0ms);
+}
+.menu-toggle span::after {
+  left: calc(100% + 8px);
+  width: 100%;
+}
+.menu-toggle span:last-child {
+  --line-delay: 50ms;
+}
+.menu-toggle[aria-expanded="true"] span::before,
+.menu-toggle[aria-expanded="true"] span::after {
+  transform: translateX(calc(-100% - 8px));
+}
+@media (hover: hover) {
+  .menu-toggle:hover span::before,
+  .menu-toggle:hover span::after {
+    transform: translateX(calc(-100% - 8px));
+  }
+}
+.menu-toggle[aria-expanded="true"] span:first-child {
+  transform: translateY(5px) rotate(135deg);
+}
+.menu-toggle[aria-expanded="true"] span:last-child {
+  transform: translateY(-5px) rotate(45deg);
+}
+@media (width < 48rem) {
+  .nav-link {
+    width: fit-content;
+  }
+  #navigation {
+    animation: open-menu 220ms var(--ease-out);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .intro > *,
+  .portrait,
+  .enter-view {
+    animation: arrive 490ms var(--ease-out) var(--reveal-delay, 0ms) backwards;
+  }
+  .intro > :nth-child(2) {
+    --reveal-delay: 65ms;
+  }
+  .intro > :nth-child(3) {
+    --reveal-delay: 115ms;
+  }
+  .intro > :nth-child(4) {
+    --reveal-delay: 165ms;
+  }
+  .intro > :nth-child(5) {
+    --reveal-delay: 210ms;
+  }
+  .portrait {
+    animation-name: portrait-in;
+    animation-duration: 650ms;
+  }
+  .portrait > div[aria-hidden] {
+    transition:
+      transform 420ms var(--ease-out),
+      border-color 300ms;
+  }
+  .portrait:is(:hover, :active) > div[aria-hidden] {
+    transform: translate(4px, -4px);
+    border-color: #85b6ff7a;
+  }
+  .portrait:is(:hover, :active) > div:nth-child(2) {
+    transform: translate(-5px, 5px);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes portrait-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.955);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes open-menu {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+.project-card {
+  transition:
+    border-color 220ms,
+    transform 260ms var(--ease-out),
+    box-shadow 260ms;
+}
+.project-card img {
+  transition: transform 480ms var(--ease-out);
+}
+.button,
+[data-social] > span,
+.project-output,
+form button[aria-pressed] {
+  transition:
+    transform 200ms var(--spring),
+    color 170ms,
+    background-color 170ms,
+    border-color 170ms,
+    box-shadow 200ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button:is(:hover, :focus-visible):not(:disabled),
+  [data-social]:is(:hover, :focus-visible) > span {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 26px #85b6ff25;
+  }
+  .button:not(:disabled):active,
+  [data-social]:active > span,
+  form button[aria-pressed]:active {
+    transform: scale(0.96);
+  }
+  .project-card:is(:hover, :focus-visible) {
+    transform: translateY(-5px);
+    box-shadow:
+      0 18px 35px #0003,
+      0 4px 25px #85b6ff12;
+  }
+  .project-card:is(:hover, :focus-visible) img {
+    transform: scale(1.045);
+  }
+  .project-card:active {
+    transform: scale(0.985);
+  }
+  .project-output:is(:hover, :focus-visible) {
+    transform: translateY(-2px);
+  }
+  .skill-tags li {
+    transition:
+      background 180ms,
+      transform 220ms var(--spring);
+  }
+  .skill-tags li:hover {
+    transform: translateY(-2px);
+    background: #25456f;
+  }
+}
+form :is(input, textarea) {
+  transition:
+    border-color 200ms,
+    box-shadow 200ms;
+}
+form :is(input, textarea):focus-visible {
+  box-shadow: 0 0 0 5px #85b6ff38;
+}
+form [aria-invalid="true"] + p,
+form[data-state="done"] [role="status"] {
+  animation: feedback-in 240ms var(--ease-out);
+}
+#contact:has(form[data-state="done"]) > .wrap {
+  min-height: calc(100svh - var(--header-height));
+  align-content: center;
+}
+.loader {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #ffffff60;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+@keyframes feedback-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.contact-title {
+  font-size: min(11vw, 3rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  white-space: pre;
+}
+
+@media (min-width: 48rem) {
+  .contact-title {
+    font-size: min(5vw, 3.5rem);
+  }
+}
+
+.contact-title span {
+  display: inline-block;
+}
+
+#contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-top: 1px solid var(--color-line);
+  background: var(--color-deep);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sheen {
+      isolation: isolate;
+      view-timeline-name: --foil;
+    }
+
+    .sheen::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 28%,
+        #879cff18 36%,
+        #92f3ff46 45%,
+        #fffbd570 49%,
+        #ffffff90 50%,
+        #ffcdf244 54%,
+        #b596ff20 61%,
+        transparent 72%
+      );
+      mix-blend-mode: screen;
+      animation: pass-sheen linear both;
+      animation-timeline: --foil;
+      animation-range: cover 24% cover 76%;
+    }
+
+    #skills .sheen::after {
+      opacity: 0.56;
+    }
+
+    @keyframes pass-sheen {
+      from {
+        transform: translateX(-85%);
+      }
+      to {
+        transform: translateX(85%);
+      }
+    }
+
+    #contact {
+      view-timeline-name: --contact;
+    }
+
+    .contact-title span {
+      animation: assemble-letter cubic-bezier(0.4, 0, 0.16, 1) both;
+      animation-timeline: --contact;
+      animation-range: entry 25% entry 68%;
+    }
+
+    @keyframes assemble-letter {
+      from {
+        transform: var(--scatter);
+        color: var(--color-accent);
+      }
+      to {
+        transform: none;
+        color: var(--color-ink);
+      }
+    }
+
+    #contact::before {
+      animation: contact-in ease-out both;
+      animation-timeline: --contact;
+      animation-range: entry 0% entry 60%;
+    }
+
+    @keyframes contact-in {
+      from {
+        transform: scaleX(0.91);
+        border-radius: 2rem 2rem 0 0;
+      }
+    }
+  }
+}

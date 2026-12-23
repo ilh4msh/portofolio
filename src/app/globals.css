@@ -1,26 +1,101 @@
 @import "tailwindcss";
+@import "./motion.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-canvas: #0b1626;
+  --color-deep: #08111e;
+  --color-panel: #14243a;
+  --color-line: #2b3d55;
+  --color-divider: #1e2d42;
+  --color-accent: #85b6ff;
+  --color-ink: #edf3fa;
+  --color-muted: #abbad0;
+  --color-tag: #1a3252;
+  --color-pale: #d5e3ff;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    --header-height: calc(4rem + 1px);
+    scroll-padding-top: var(--header-height);
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 48rem) {
+    html {
+      --header-height: calc(5rem + 1px);
+    }
+  }
+  button:enabled {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+  ::selection {
+    color: var(--color-canvas);
+    background: var(--color-accent);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1120px] px-5 sm:px-8;
+  }
+  .band {
+    @apply py-14 md:py-24;
+  }
+  .inner-page {
+    @apply space-y-10 pt-8 pb-16 md:space-y-16 md:pt-12 md:pb-24;
+  }
+  .display {
+    @apply text-[32px] leading-[38px] font-bold tracking-[-0.5px] md:text-[clamp(48px,6.1vw,68px)] md:leading-[1.088] md:tracking-[-1.5px];
+  }
+  .heading {
+    @apply text-[28px] leading-[34px] font-semibold tracking-[-0.4px] md:text-4xl md:leading-[44px] md:tracking-[-0.6px];
+  }
+  .title {
+    @apply text-xl leading-7 font-semibold tracking-[-0.2px];
+  }
+  .lead {
+    @apply text-base leading-[26px] text-pretty text-muted md:text-lg md:leading-7;
+  }
+  .action {
+    @apply inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-accent transition-colors hover:text-pale;
+  }
+
+  /* Center the visible text, including descenders, on the SVG's midline. */
+  .section-label > span {
+    translate: 0 -0.1em;
+  }
+
+  .button {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-[15px] leading-5 font-semibold transition-colors disabled:opacity-60;
+  }
+  .button-outline {
+    @apply border border-line hover:border-accent hover:text-accent;
+  }
+  .button-primary {
+    @apply bg-accent text-canvas hover:bg-pale;
+  }
+  .button-submit {
+    @apply w-full bg-panel py-3.5 text-ink hover:bg-canvas;
+  }
+
+  .dot-field {
+    background-image: radial-gradient(
+      circle,
+      rgb(133 182 255 / 9%) 0.65px,
+      transparent 1.05px
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

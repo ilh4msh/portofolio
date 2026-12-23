@@ -1,0 +1,222 @@
+/* Keep the skill buttons stationary while their SVG parts move. */
+.skill-track {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 4%,
+    black 96%,
+    transparent
+  );
+}
+.skill-track button::before {
+  content: "";
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #85b6ff33, transparent 70%);
+  opacity: 0;
+  transition: opacity 240ms;
+}
+.skill-track button {
+  position: relative;
+}
+.skill-track [data-highlight]::before {
+  opacity: 1;
+}
+.skill-track svg,
+[data-social] svg {
+  overflow: visible;
+}
+.skill-track svg > :not([transform]),
+[data-social] svg > * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+[data-icon] {
+  transition: transform 240ms var(--spring);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, button):is(:hover, :focus-visible) [data-icon="right"] {
+    transform: translateX(5px);
+  }
+  :is(a, button):is(:hover, :focus-visible) [data-icon="left"] {
+    transform: translateX(-4px);
+  }
+  a:is(:hover, :focus-visible) [data-icon="external"] {
+    transform: translate(3px, -3px);
+  }
+  .button:is(:hover, :focus-visible) [data-icon="down"] {
+    animation: nudge-down 550ms var(--ease-out);
+  }
+  [data-social="Instagram"]:is(:hover, :focus-visible) circle {
+    animation: lens 510ms var(--ease-out);
+  }
+  [data-social="LinkedIn"]:is(:hover, :focus-visible) circle {
+    animation: hop 500ms var(--ease-out);
+  }
+  [data-social="GitHub"]:is(:hover, :focus-visible) svg {
+    animation: swing 540ms var(--ease-out);
+  }
+
+  #skills [role="tooltip"] {
+    animation: tooltip-in 210ms var(--spring);
+  }
+  #skills :is([data-icon="play"], [data-icon="pause"]) {
+    animation: lens 300ms var(--ease-out);
+  }
+  [data-highlight] svg {
+    animation: pop 360ms var(--ease-out);
+  }
+  [data-highlight][data-skill="research"] svg {
+    animation: orbit 840ms var(--ease-out);
+  }
+  [data-highlight][data-skill="research"] circle {
+    animation: lens 550ms var(--spring);
+  }
+  [data-highlight]:is(
+      [data-skill="maze"],
+      [data-skill="flutter"],
+      [data-skill="c"]
+    )
+    path {
+    stroke-dasharray: 110;
+    animation: trace 660ms var(--ease-out);
+  }
+  [data-highlight][data-skill="vscode"] path {
+    animation: diagonal 510ms var(--ease-out);
+  }
+  [data-highlight][data-skill="sql"] ellipse {
+    animation: hop 520ms var(--ease-out);
+  }
+  [data-highlight][data-skill="sql"] path {
+    animation: compress 520ms var(--ease-out);
+  }
+  [data-highlight][data-skill="figma"] circle {
+    animation: hop 580ms var(--ease-out);
+  }
+  [data-highlight][data-skill="product"] path:first-child {
+    animation: orbit 600ms var(--ease-out);
+  }
+  [data-highlight][data-skill="python"] path {
+    animation: breeze 590ms var(--ease-out);
+  }
+  [data-highlight][data-skill="python"] path + path {
+    animation-delay: 90ms;
+  }
+  [data-highlight][data-skill="java"] svg {
+    animation: swing 720ms var(--ease-out);
+  }
+  [data-highlight][data-skill="java"] path:first-child {
+    animation: hop 500ms var(--ease-out);
+  }
+  [data-highlight][data-skill="project"] path:first-child {
+    animation: bracket 480ms var(--ease-out);
+  }
+  [data-highlight][data-skill="project"] path:nth-child(2) {
+    --shift: 2px;
+    animation: bracket 480ms var(--ease-out);
+  }
+  [data-highlight][data-skill="wordpress"] circle {
+    animation: lens 400ms var(--ease-out);
+  }
+  [data-highlight][data-skill="wordpress"] circle:nth-of-type(2) {
+    animation-delay: 80ms;
+  }
+  [data-highlight][data-skill="wordpress"] circle:nth-of-type(3) {
+    animation-delay: 160ms;
+  }
+}
+
+@keyframes nudge-down {
+  35% {
+    transform: translateY(4px);
+  }
+  65% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes tooltip-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.94);
+  }
+}
+@keyframes orbit {
+  65% {
+    transform: rotate(65deg);
+  }
+  to {
+    transform: rotate(60deg);
+  }
+}
+@keyframes lens {
+  23% {
+    transform: scale(0.35);
+  }
+  60% {
+    transform: scale(1.32);
+  }
+}
+@keyframes pop {
+  35% {
+    transform: scale(1.12);
+  }
+  70% {
+    transform: scale(0.98);
+  }
+}
+@keyframes hop {
+  30% {
+    transform: translateY(-3px);
+  }
+  60% {
+    transform: translateY(1px);
+  }
+  82% {
+    transform: translateY(-0.6px);
+  }
+}
+@keyframes swing {
+  30% {
+    transform: rotate(-11deg);
+  }
+  62% {
+    transform: rotate(7deg);
+  }
+  84% {
+    transform: rotate(-2deg);
+  }
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 110;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes breeze {
+  30% {
+    transform: translate(2px, -1px);
+  }
+  65% {
+    transform: translateX(-1px);
+  }
+}
+@keyframes bracket {
+  45% {
+    transform: translateX(var(--shift, -2px));
+  }
+}
+@keyframes diagonal {
+  40% {
+    transform: translate(-1.5px, -1.5px);
+  }
+}
+@keyframes compress {
+  45% {
+    transform: scaleY(0.85);
+  }
+}

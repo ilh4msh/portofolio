@@ -1,0 +1,203 @@
+.track {
+  --size: min(90%, clamp(9.75rem, 16vw, 11.75rem));
+  position: relative;
+  height: clamp(10.25rem, 17vw, 12.375rem);
+  margin-inline: 0.35rem;
+  z-index: 1;
+}
+
+/* The range thumb and the artwork share the same width and travel. */
+.slider,
+.owl {
+  position: absolute;
+  bottom: -0.5rem;
+  aspect-ratio: 220 / 200;
+}
+
+.slider {
+  z-index: 1;
+  inset-inline: 0;
+  width: 100%;
+  height: calc(100% - 1.65rem);
+  margin: 0;
+  appearance: none;
+  opacity: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--size);
+  height: 100%;
+  cursor: grab;
+}
+
+.slider::-moz-range-thumb {
+  width: var(--size);
+  height: 100%;
+  border: 0;
+  cursor: grab;
+}
+
+.slider:active,
+.slider:active::-webkit-slider-thumb {
+  cursor: grabbing;
+}
+
+.owl {
+  width: var(--size);
+  left: var(--position);
+  transform: translateX(calc(-1 * var(--position)));
+  pointer-events: none;
+  user-select: none;
+}
+
+.slider:focus-visible + .owl {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 40%;
+}
+
+.caption {
+  position: absolute;
+  width: 100%;
+  top: -17%;
+  font-size: 18px;
+  font-weight: 600;
+  fill: var(--color-pale);
+  transition: opacity 180ms ease;
+}
+
+.track[data-mood="idle"]
+  .slider:not(:hover, :focus-visible, :active)
+  + .owl
+  .caption {
+  opacity: 0;
+}
+
+.track[data-mood="error"] .caption {
+  top: -23%;
+  fill: #ffc1b6;
+}
+
+.track[data-mood="done"] .caption {
+  fill: #a6f3dc;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.head {
+  transform-origin: 110px 119px;
+}
+
+.wing {
+  transform-origin: 48px 118px;
+}
+
+.eye {
+  transform-origin: 0 0;
+}
+
+.letter,
+.smile,
+.brows {
+  opacity: 0;
+}
+
+.track[data-mood="error"] .brows,
+.track[data-mood="done"] .smile,
+.track:is([data-mood="sending"], [data-mood="done"]) .letter {
+  opacity: 1;
+}
+
+.track[data-mood="done"] .eye {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pupil {
+    transform: translate(var(--look-x, 0px), var(--look-y, 0px));
+    transition: transform 115ms var(--ease-out);
+  }
+
+  .head {
+    transform: rotate(var(--tilt, 0deg));
+    transition: transform 240ms var(--ease-out);
+  }
+
+  .eye {
+    animation: blink 5.6s ease-in-out infinite;
+  }
+
+  .wing,
+  .art {
+    transition: transform 340ms var(--spring);
+  }
+
+  .slider:active + .owl .art {
+    transform: translateY(-5px);
+  }
+
+  .slider:active + .owl .wing {
+    transform: rotate(24deg);
+  }
+
+  .track[data-mood="error"] .head {
+    transform: rotate(-7deg);
+  }
+
+  .track[data-mood="sending"] .wing {
+    animation: flutter 240ms ease-in-out infinite alternate;
+  }
+
+  .track[data-mood="done"] .head {
+    animation: nod 620ms var(--ease-out);
+  }
+
+  .track[data-mood="done"] .wing {
+    transform: rotate(-16deg);
+  }
+
+  .letter {
+    transition: opacity 180ms;
+  }
+}
+
+@keyframes blink {
+  0%,
+  60%,
+  64%,
+  100% {
+    transform: scaleY(1);
+  }
+  62% {
+    transform: scaleY(0.045);
+  }
+}
+
+@keyframes flutter {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(26deg);
+  }
+}
+
+@keyframes nod {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateY(-5px) rotate(-6deg);
+  }
+  55% {
+    transform: translateY(4px) rotate(4deg);
+  }
+}
