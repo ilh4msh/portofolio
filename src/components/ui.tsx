@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import type { ComponentProps } from "react";
-import { skills, type SkillId } from "@/data/skills";
+import type { SkillId } from "@/data/skills";
+import { useSkillLabels } from "./skill-context";
 import { Icon, SkillIcon } from "./icons";
 
 type ButtonProps = (
@@ -27,6 +30,7 @@ export function SkillTags({
   large?: boolean;
   linked?: SkillId[];
 }) {
+  const skills = useSkillLabels();
   return (
     <ul className="skill-tags flex flex-wrap gap-2" aria-label="Skills">
       {ids.map((id) => {

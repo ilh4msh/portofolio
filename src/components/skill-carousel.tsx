@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { skills, carouselSkills as ids, type SkillId } from "@/data/skills";
+import type { SkillId } from "@/data/skills";
+import { useSkillLabels } from "./skill-context";
 import { Icon, SkillIcon } from "./icons";
 import { SectionIcon } from "./section-icon";
 
 const pixelsPerSecond = 48;
 
-export function SkillCarousel() {
+export function SkillCarousel({ ids }: { ids: SkillId[] }) {
+  const skills = useSkillLabels();
   const track = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; start: number } | null>(null);
   const timer = useRef<number>(undefined);

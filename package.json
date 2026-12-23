@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "studio": "npm --prefix studio run dev",
+    "studio:check": "npm --prefix studio run check",
+    "studio:export": "node --experimental-strip-types scripts/prepare-import.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -12,7 +15,8 @@
     "next": "16.2.9",
     "nodemailer": "^11.1.0",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

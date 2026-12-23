@@ -1,18 +1,19 @@
 import { Reveal } from "./reveal";
 import Link from "next/link";
 import type { Experience } from "@/data/profile";
-import { projects } from "@/data/projects";
+import { getPortfolio } from "@/lib/portfolio";
 import { Icon } from "./icons";
 import { ProjectJump } from "./project-jump";
 import { SkillTags } from "./ui";
 
-export function ExperienceList({
+export async function ExperienceList({
   entries,
   preview = false,
 }: {
   entries: Experience[];
   preview?: boolean;
 }) {
+  const { projects } = await getPortfolio();
   const Title = preview ? "h3" : "h2";
   return (
     <div className="divide-y divide-line">

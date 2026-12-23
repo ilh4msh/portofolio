@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
 import type { ProjectCardData } from "@/data/projects";
-import { skills } from "@/data/skills";
+import { useSkillLabels } from "./skill-context";
 import { ProjectGrid } from "./project-grid";
 import { Icon } from "./icons";
 import { Button } from "./ui";
@@ -21,6 +21,7 @@ export function ProjectResults({
   items,
   query = "",
 }: Props & { query?: string }) {
+  const skills = useSkillLabels();
   const available = [...new Set(items.flatMap((item) => item.skills))].sort(
     (a, b) => skills[a].localeCompare(skills[b]),
   );

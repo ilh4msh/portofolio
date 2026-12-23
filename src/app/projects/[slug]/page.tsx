@@ -8,15 +8,18 @@ import { SkillTags } from "@/components/ui";
 import { PageIntro, InnerFooter } from "@/components/page-layout";
 import { ReadingNav } from "@/components/reading-nav";
 import { ProjectJump } from "@/components/project-jump";
-import { findProject, projects, type ContentBlock } from "@/data/projects";
+import type { ContentBlock } from "@/data/projects";
+import { getPortfolio } from "@/lib/portfolio";
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const { projects } = await getPortfolio();
   return projects.map(({ slug }) => ({ slug }));
 }
 
 async function getProject(params: Promise<{ slug: string }>) {
   const { slug } = await params;
-  return findProject(slug) ?? notFound();
+  const { projects } = await getPortfolio();
+  return projects.find((p) => p.slug === slug) ?? notFound();
 }
 
 export async function generateMetadata({
@@ -82,6 +85,7 @@ export default async function ProjectDetail({
   params,
 }: PageProps<"/projects/[slug]">) {
   const project = await getProject(params);
+  const { projects } = await getPortfolio();
   const index = projects.indexOf(project);
   const sections = project.sections.map((section, i) => ({
     ...section,

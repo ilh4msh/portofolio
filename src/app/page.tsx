@@ -12,8 +12,7 @@ import { ProjectGrid } from "@/components/project-grid";
 import { SkillCarousel } from "@/components/skill-carousel";
 import { SocialLinks } from "@/components/social-links";
 import { Button } from "@/components/ui";
-import { experiences, profile } from "@/data/profile";
-import { projects } from "@/data/projects";
+import { getPortfolio } from "@/lib/portfolio";
 
 const experienceLimit = 3;
 const projectLimit = 4;
@@ -45,33 +44,37 @@ function SectionTitle({
   );
 }
 
-function Profile() {
+async function Profile() {
+  const { profile, achievements } = await getPortfolio();
   return (
     <ProfileStage {...profile.approach}>
       <div className="intro order-1 md:order-first md:col-span-7">
         <h1 className="display text-balance">{profile.name}</h1>
         <p className="title mt-4 text-balance text-accent">{profile.focus}</p>
         <p className="lead mt-4 max-w-xl">{profile.bio}</p>
-        <Link
-          href="/projects/peringatan-darurat"
-          className="action mt-5 gap-2.5"
-        >
-          <svg
-            width="21"
-            height="21"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinejoin="round"
-            className="shrink-0 text-amber-300"
-            aria-hidden="true"
+        {achievements.map((award) => (
+          <Link
+            key={award.project + award.label}
+            href={"/projects/" + award.project}
+            className="action mt-5 gap-2.5"
           >
-            <path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10" />
-          </svg>
-          <span>3rd place · Cikarang Innovate Code Up Hackathon 2026</span>
-          <Icon name="right" size={16} />
-        </Link>
+            <svg
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+              className="shrink-0 text-amber-300"
+              aria-hidden="true"
+            >
+              <path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10" />
+            </svg>
+            <span>{award.label}</span>
+            <Icon name="right" size={16} />
+          </Link>
+        ))}
         <div className="mt-6 flex flex-wrap items-center gap-3 lg:mt-8">
           <Button href="#projects" variant="primary" className="max-sm:px-4">
             View projects <Icon name="down" />
@@ -119,10 +122,12 @@ function Profile() {
             />
           </svg>
           <Image
-            src={profile.photo}
-            alt={
-              profile.name + " wearing the yellow Universitas Indonesia blazer"
+            src={
+              profile.photo.startsWith("https://cdn.sanity.io/")
+                ? profile.photo + "?w=1024&fit=max"
+                : profile.photo
             }
+            alt={profile.name}
             width={3375}
             height={4219}
             sizes="(min-width:1024px) 380px, (min-width:768px) 38vw, 260px"
@@ -142,7 +147,7 @@ function Profile() {
               <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 0 1 16 0Z" />
               <circle cx="12" cy="10" r="2.5" />
             </svg>
-            Depok, Indonesia
+            {profile.location}
           </figcaption>
         </div>
       </figure>
@@ -150,7 +155,9 @@ function Profile() {
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const { profile, projects, experiences, carouselSkills } =
+    await getPortfolio();
   const featured = projects
     .filter((project) => project.featuredOrder !== undefined)
     .sort((a, b) => a.featuredOrder! - b.featuredOrder!)
@@ -187,11 +194,13 @@ export default function Home() {
         />
         <ProjectGrid items={featured} preview />
       </section>
-      <section id="skills" className="wrap py-8 md:py-12">
-        <Reveal>
-          <SkillCarousel />
-        </Reveal>
-      </section>
+      {carouselSkills.length > 0 && (
+        <section id="skills" className="wrap py-8 md:py-12">
+          <Reveal>
+            <SkillCarousel ids={carouselSkills} />
+          </Reveal>
+        </section>
+      )}
       <section id="contact" className="relative isolate">
         <div className="wrap band grid items-start gap-9 md:grid-cols-12 md:gap-7 lg:gap-12">
           <div className="md:col-span-5 md:pt-2">

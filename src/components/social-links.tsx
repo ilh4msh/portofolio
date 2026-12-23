@@ -1,11 +1,12 @@
-import { profile } from "@/data/profile";
+import { getPortfolio } from "@/lib/portfolio";
 import { socialIcons } from "./icons";
 
-export function SocialLinks({ labels = false }: { labels?: boolean }) {
+export async function SocialLinks({ labels = false }: { labels?: boolean }) {
+  const { profile } = await getPortfolio();
   return (
     <ul
       className={`flex gap-4 ${labels ? "flex-col" : ""}`}
-      aria-label="Contact Ilham"
+      aria-label={`Contact ${profile.name}`}
     >
       {Object.entries(profile.socials).map(([label, href]) => (
         <li key={label}>

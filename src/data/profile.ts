@@ -2,6 +2,7 @@ import type { SkillId } from "./skills";
 
 export const profile = {
   name: "Ilham Shahputra Hasim",
+  location: "Depok, Indonesia",
   photo: "/images/ilham-shahputra-hasim.png",
   focus: "Product Management & Project Management",
   bio: "I’m an Information Systems student at Universitas Indonesia. At RISTEK, I help decide what to improve next in Susun Jadwal. At COMPFEST, I work with clients and developers to plan and build websites.",
@@ -31,6 +32,13 @@ export type Experience = {
   skills: SkillId[];
   projectSlugs?: string[];
 };
+
+export const achievements = [
+  {
+    label: "3rd place · Cikarang Innovate Code Up Hackathon 2026",
+    project: "peringatan-darurat",
+  },
+];
 
 export const experiences: Experience[] = [
   {

@@ -1,7 +1,7 @@
 import { ExperienceList } from "@/components/experience-list";
 import { InnerFooter, PageIntro } from "@/components/page-layout";
 import { ReadingNav } from "@/components/reading-nav";
-import { experiences } from "@/data/profile";
+import { getPortfolio } from "@/lib/portfolio";
 
 export const metadata = {
   title: "Experience",
@@ -9,7 +9,8 @@ export const metadata = {
     "My work in student organizations and volunteer programs spans product management, business development, robotics, and mentoring.",
 };
 
-export default function AllExperience() {
+export default async function AllExperience() {
+  const { experiences } = await getPortfolio();
   const timeline = experiences.map((entry, index) => ({
     id: "experience-" + (index + 1),
     label: entry.organization,

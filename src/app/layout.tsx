@@ -2,9 +2,13 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Background } from "@/components/background";
 import { Header } from "@/components/header";
-import { profile } from "@/data/profile";
+import { getPortfolio } from "@/lib/portfolio";
+import { SkillLabels } from "@/components/skill-context";
 import "./globals.css";
 import "./portfolio.css";
+
+// Regenerate published pages on demand without a deployment or a write token.
+export const revalidate = 60;
 
 const instrument = localFont({
   src: "./fonts/instrument-sans.woff2",
@@ -12,19 +16,23 @@ const instrument = localFont({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: `${profile.name} · ${profile.focus}`,
-    template: `%s · ${profile.name}`,
-  },
-  description: profile.bio,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { profile } = await getPortfolio();
+  return {
+    title: {
+      default: `${profile.name} · ${profile.focus}`,
+      template: `%s · ${profile.name}`,
+    },
+    description: profile.bio,
+  };
+}
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const { profile, skills } = await getPortfolio();
   return (
     <html
       lang="en"
@@ -34,7 +42,7 @@ export default function RootLayout({
       <body className="isolate min-h-svh bg-canvas text-ink antialiased">
         <Background />
         <Header name={profile.name} />
-        {children}
+        <SkillLabels value={skills}>{children}</SkillLabels>
       </body>
     </html>
   );

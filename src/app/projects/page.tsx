@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { ProjectBrowser, ProjectResults } from "@/components/project-browser";
 import { ProjectCount } from "@/components/project-count";
 import { InnerFooter, PageIntro } from "@/components/page-layout";
-import { projects } from "@/data/projects";
+import { getPortfolio } from "@/lib/portfolio";
 
 export const metadata = {
   title: "All projects",
@@ -10,7 +10,8 @@ export const metadata = {
     "Explore my work on student products, hackathon concepts, and websites for university organizations.",
 };
 
-export default function AllProjects() {
+export default async function AllProjects() {
+  const { projects } = await getPortfolio();
   const items = projects.map(
     ({ slug, title, summary, cover, skills, preview }) => ({
       slug,
